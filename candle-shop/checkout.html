@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>購物車與結帳 — 手工香氛蠟燭</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a href="index.html#hero" class="logo">手工香氛</a>
+    <nav class="nav">
+      <a href="index.html#hero">首頁</a>
+      <a href="index.html#products">產品</a>
+      <a href="checkout.html" class="cart-link">
+        購物車
+        <span id="cart-count" class="cart-badge is-empty">0</span>
+      </a>
+    </nav>
+  </header>
+
+  <main class="main">
+    <section class="cart-section">
+      <h1 class="cart-title">購物車與結帳</h1>
+      <p class="cart-sub">
+        在送出訂單前，再次確認你的蠟燭香氣與數量。
+      </p>
+
+      <div class="cart-top-row">
+        <a href="index.html#products" class="cart-back-link">← 繼續選購其他香氣</a>
+      </div>
+
+      <div class="cart-layout">
+        <div class="cart-items" id="cart-items"></div>
+
+        <aside class="cart-summary" data-shipping="60">
+          <h2>訂單摘要</h2>
+          <div class="cart-summary-row">
+            <span>小計</span>
+            <span class="cart-subtotal">NT$ 0</span>
+          </div>
+          <div class="cart-summary-row">
+            <span>運費</span>
+            <span class="cart-shipping">NT$ 60</span>
+          </div>
+          <div class="cart-summary-row cart-summary-total">
+            <span>總金額</span>
+            <span class="cart-total">NT$ 60</span>
+          </div>
+
+          <button type="button" class="btn-checkout" onclick="window.location.href='payment.html'">
+            前往結帳
+          </button>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>手工香氛蠟燭 · 點亮你的生活細節</p>
+  </footer>
+
+  <script>
+    (function () {
+      var CART_KEY = 'candleCart';
+
+      function getCart() {
+        try {
+          var raw = localStorage.getItem(CART_KEY);
+          return raw ? JSON.parse(raw) : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveCart(cart) {
+        try {
+          localStorage.setItem(CART_KEY, JSON.stringify(cart));
+        } catch (e) {}
+      }
+
+      function updateBadge(cart) {
+        var badge = document.getElementById('cart-count');
+        if (!badge) return;
+        var count = cart.reduce(function (sum, item) {
+          return sum + (item.qty || 0);
+        }, 0);
+        if (count > 0) {
+          badge.textContent = String(count);
+          badge.classList.remove('is-empty');
+        } else {
+          badge.textContent = '0';
+          badge.classList.add('is-empty');
+        }
+      }
+
+      function formatCurrency(num) {
+        return 'NT$ ' + num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      }
+
+      var cartContainer = document.getElementById('cart-items');
+      var summary = document.querySelector('.cart-summary');
+      if (!cartContainer || !summary) return;
+
+      var subtotalEl = summary.querySelector('.cart-subtotal');
+      var totalEl = summary.querySelector('.cart-total');
+      var shippingEl = summary.querySelector('.cart-shipping');
+      var shipping = parseInt(summary.getAttribute('data-shipping'), 10) || 0;
+
+      var cart = getCart();
+
+      if (!cart.length) {
+        cartContainer.innerHTML = '<p class="cart-empty">你的購物車現在是空的，可以先回到產品頁選擇喜歡的香氣。</p>';
+        subtotalEl.textContent = formatCurrency(0);
+        if (shippingEl) {
+          shippingEl.textContent = formatCurrency(0);
+        }
+        totalEl.textContent = formatCurrency(0);
+        updateBadge(cart);
+        return;
+      }
+
+      cart.forEach(function (item) {
+        var article = document.createElement('article');
+        article.className = 'cart-item';
+        article.setAttribute('data-id', item.id);
+        article.setAttribute('data-price', item.price);
+        article.innerHTML =
+          '<div class="cart-item-info">' +
+            '<h2>' + item.name + '</h2>' +
+            '<p class="cart-item-meta">200g · 手工香氛蠟燭</p>' +
+          '</div>' +
+          '<div class="cart-item-actions">' +
+            '<button type="button" class="cart-remove" aria-label="刪除這項商品">×</button>' +
+            '<div class="cart-qty">' +
+              '<button type="button" class="cart-qty-btn cart-qty-minus">−</button>' +
+              '<span class="cart-qty-value">' + (item.qty || 1) + '</span>' +
+              '<button type="button" class="cart-qty-btn cart-qty-plus">＋</button>' +
+            '</div>' +
+            '<p class="cart-item-price"></p>' +
+          '</div>';
+
+        cartContainer.appendChild(article);
+      });
+
+      var cartItems = Array.prototype.slice.call(document.querySelectorAll('.cart-item'));
+
+      function recalc() {
+        var subtotal = 0;
+
+        cartItems.forEach(function (itemEl) {
+          var id = itemEl.getAttribute('data-id');
+          var price = parseInt(itemEl.getAttribute('data-price'), 10) || 0;
+          var qtyEl = itemEl.querySelector('.cart-qty-value');
+          var priceEl = itemEl.querySelector('.cart-item-price');
+          var qty = parseInt(qtyEl.textContent, 10) || 1;
+
+          var lineTotal = price * qty;
+          subtotal += lineTotal;
+          priceEl.textContent = formatCurrency(lineTotal);
+
+          var stored = cart.find(function (c) { return c.id === id; });
+          if (stored) stored.qty = qty;
+        });
+
+        saveCart(cart);
+        updateBadge(cart);
+
+        subtotalEl.textContent = formatCurrency(subtotal);
+        if (shippingEl) {
+          shippingEl.textContent = formatCurrency(subtotal > 0 ? shipping : 0);
+        }
+        totalEl.textContent = formatCurrency(subtotal + (subtotal > 0 ? shipping : 0));
+      }
+
+      cartItems.forEach(function (itemEl) {
+        var minus = itemEl.querySelector('.cart-qty-minus');
+        var plus = itemEl.querySelector('.cart-qty-plus');
+        var qtyEl = itemEl.querySelector('.cart-qty-value');
+        var removeBtn = itemEl.querySelector('.cart-remove');
+
+        minus.addEventListener('click', function () {
+          var current = parseInt(qtyEl.textContent, 10) || 1;
+          if (current > 1) {
+            qtyEl.textContent = current - 1;
+            recalc();
+          }
+        });
+
+        plus.addEventListener('click', function () {
+          var current = parseInt(qtyEl.textContent, 10) || 1;
+          qtyEl.textContent = current + 1;
+          recalc();
+        });
+
+        removeBtn.addEventListener('click', function () {
+          var id = itemEl.getAttribute('data-id');
+          cart = cart.filter(function (c) { return c.id !== id; });
+          saveCart(cart);
+          itemEl.remove();
+          cartItems = Array.prototype.slice.call(document.querySelectorAll('.cart-item'));
+
+          if (!cartItems.length) {
+            cartContainer.innerHTML = '<p class="cart-empty">你的購物車現在是空的，可以先回到產品頁選擇喜歡的香氣。</p>';
+            subtotalEl.textContent = formatCurrency(0);
+            if (shippingEl) {
+              shippingEl.textContent = formatCurrency(0);
+            }
+            totalEl.textContent = formatCurrency(0);
+            updateBadge(cart);
+            return;
+          }
+
+          recalc();
+        });
+      });
+
+      recalc();
+      updateBadge(cart);
+    })();
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>手工香氛蠟燭 — 點亮你的生活細節</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a href="#" class="logo">手工香氛</a>
+    <nav class="nav">
+      <a href="#hero">首頁</a>
+      <a href="#products">產品</a>
+      <a href="checkout.html" class="cart-link">
+        購物車
+        <span id="cart-count" class="cart-badge is-empty">0</span>
+      </a>
+    </nav>
+  </header>
+
+  <section id="hero" class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <p class="hero-tagline">點亮你的生活細節</p>
+      <p class="hero-sub">以天然蠟與植物香氣，為日常帶來溫暖與寧靜</p>
+    </div>
+    <div class="hero-scroll">向下探索</div>
+  </section>
+
+  <main class="main">
+    <section id="products" class="products-section">
+      <h2 class="section-title">精選蠟燭</h2>
+      <div class="products-grid">
+        <article class="product-card" data-id="1" data-name="晨曦薰衣草" data-price="680" data-notes="前調：薰衣草、小黃柑｜中調：白茶、羅馬洋甘菊｜基調：雪松、麝香" data-desc="靜靜點燃一盞晨光中的薰衣草，柔和的草本香氣緩慢蔓延，像是在為一天拉開溫柔的序幕。">
+          <div class="product-image" style="--img: url('https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=800&q=80')"></div>
+          <div class="product-info">
+            <h3>晨曦薰衣草</h3>
+            <p class="product-desc">舒緩放鬆 · 天然大豆蠟</p>
+            <p class="product-price">NT$ 680</p>
+            <button type="button" class="btn-add">加入購物車</button>
+          </div>
+        </article>
+        <article class="product-card" data-id="2" data-name="森林雪松" data-price="720" data-notes="前調：佛手柑、杜松子｜中調：雪松、松針｜基調：岩蘭草、琥珀" data-desc="像走進覆滿苔蘚與樹影的森林，乾淨木質調帶著一點冷冽空氣，讓空間瞬間安靜下來。">
+          <div class="product-image" style="--img: url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=80')"></div>
+          <div class="product-info">
+            <h3>森林雪松</h3>
+            <p class="product-desc">木質調 · 手工灌注</p>
+            <p class="product-price">NT$ 720</p>
+            <button type="button" class="btn-add">加入購物車</button>
+          </div>
+        </article>
+        <article class="product-card" data-id="3" data-name="暖陽香草" data-price="650" data-notes="前調：佛手柑、椰奶｜中調：香草莢、焦糖｜基調：檀香、零陵香豆" data-desc="帶著奶感的香草甜度，像午後陽光灑在木桌上的餘溫，溫暖又讓人安心。">
+          <div class="product-image" style="--img: url('https://images.unsplash.com/photo-1511910849309-0dffb8785145?auto=format&fit=crop&w=800&q=80')"></div>
+          <div class="product-info">
+            <h3>暖陽香草</h3>
+            <p class="product-desc">甜暖香氣 · 無人工香精</p>
+            <p class="product-price">NT$ 650</p>
+            <button type="button" class="btn-add">加入購物車</button>
+          </div>
+        </article>
+        <article class="product-card" data-id="4" data-name="暮色玫瑰" data-price="690" data-notes="前調：黑醋栗、粉紅胡椒｜中調：大馬士革玫瑰、牡丹｜基調：廣藿香、麝香" data-desc="不是張揚的玫瑰，而是日落後帶著一點煙燻與果香的成熟花氣，優雅又帶有層次。">
+          <div class="product-image" style="--img: url('https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=800&q=80')"></div>
+          <div class="product-info">
+            <h3>暮色玫瑰</h3>
+            <p class="product-desc">花香調 · 持久燃燒</p>
+            <p class="product-price">NT$ 690</p>
+            <button type="button" class="btn-add">加入購物車</button>
+          </div>
+        </article>
+        <article class="product-card" data-id="5" data-name="秋日無花果" data-price="750" data-notes="前調：無花果葉、綠葡萄｜中調：無花果果肉、白木｜基調：麝香、琥珀" data-desc="帶著樹影與果實氣息的無花果，好像坐在秋天午後的陽台，看風慢慢吹過。">
+          <div class="product-image" style="--img: url('https://images.unsplash.com/photo-1621351183012-e2f9972dd9d6?auto=format&fit=crop&w=800&q=80')"></div>
+          <div class="product-info">
+            <h3>秋日無花果</h3>
+            <p class="product-desc">果香與綠意 · 限量款</p>
+            <p class="product-price">NT$ 750</p>
+            <button type="button" class="btn-add">加入購物車</button>
+          </div>
+        </article>
+        <article class="product-card" data-id="6" data-name="月光茉莉" data-price="680" data-notes="前調：柚子、綠葉｜中調：夜茉莉、橙花｜基調：白麝香、檀香" data-desc="清亮的白花香在夜裡慢慢展開，像薄紗一樣輕柔，適合睡前點上一盞。">
+          <div class="product-image" style="--img: url('https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=800&q=80')"></div>
+          <div class="product-info">
+            <h3>月光茉莉</h3>
+            <p class="product-desc">清新白花 · 睡前舒眠</p>
+            <p class="product-price">NT$ 680</p>
+            <button type="button" class="btn-add">加入購物車</button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div id="cart-toast" class="cart-toast" aria-hidden="true">
+    <div class="cart-toast-inner">
+      <span class="cart-toast-icon">✓</span>
+      <p class="cart-toast-text">已加入購物車</p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p>手工香氛蠟燭 · 點亮你的生活細節</p>
+  </footer>
+
+  <div id="quickview" class="quickview-backdrop" aria-hidden="true">
+    <div class="quickview-dialog">
+      <div id="quickview-image" class="quickview-image"></div>
+      <div class="quickview-body">
+        <button type="button" class="quickview-close" aria-label="關閉快速檢視">×</button>
+        <h3 id="quickview-title" class="quickview-title"></h3>
+        <p id="quickview-notes" class="quickview-notes"></p>
+        <p id="quickview-desc" class="quickview-desc"></p>
+        <p id="quickview-price" class="quickview-price"></p>
+        <div class="quickview-actions">
+          <button type="button" id="quickview-add" class="btn-add">加入購物車</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>結帳付款 — 手工香氛蠟燭</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#faf8f5',
+            'cream-warm': '#f5f0e8',
+            sand: '#e8e0d4',
+            stone: '#d4c9b8',
+            terracotta: '#c4a77d',
+            brown: '#8b7355',
+            'brown-deep': '#6b5344',
+            sage: '#9a9b7a',
+          }
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: "Noto Serif TC", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    @keyframes success-pop {
+      0% { transform: translate(-50%, -50%) scale(0.8); opacity: 0; }
+      60% { transform: translate(-50%, -50%) scale(1.03); opacity: 1; }
+      100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    }
+    .success-dialog {
+      animation: success-pop 0.4s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-cream flex flex-col">
+  <header class="w-full sticky top-0 z-20 bg-cream/90 backdrop-blur border-b border-sand">
+    <div class="max-w-6xl mx-auto flex items-center justify-between px-4 py-3">
+      <a href="index.html#hero" class="text-brown-deep tracking-[0.25em] text-sm md:text-base font-semibold uppercase">
+        手工香氛
+      </a>
+      <nav class="flex items-center gap-5 text-sm text-brown">
+        <a href="index.html#products" class="hover:text-brown-deep">返回產品</a>
+        <a href="checkout.html" class="hover:text-brown-deep inline-flex items-center gap-2">
+          購物車
+          <span id="cart-count" class="inline-flex items-center justify-center min-w-[1.4rem] h-[1.4rem] rounded-full bg-brown-deep text-[11px] text-white px-1.5 hidden">0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <section class="max-w-6xl mx-auto px-4 py-8 md:py-10">
+      <div class="mb-6">
+        <h1 class="text-2xl md:text-3xl font-semibold text-brown-deep tracking-[0.2em] mb-2">
+          結帳付款
+        </h1>
+        <p class="text-sm text-brown">
+          最後一步，填寫資料後，我們會為你準備一盒溫暖而細膩的香氛蠟燭。
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] gap-8">
+        <!-- 左側：顧客資料與付款 -->
+        <div class="space-y-6">
+          <div class="bg-cream-warm/80 rounded-2xl shadow-sm shadow-stone/40 border border-sand px-5 py-5 md:px-6 md:py-6">
+            <h2 class="text-lg font-semibold text-brown-deep mb-4 tracking-[0.18em]">
+              顧客資料與物流
+            </h2>
+            <div class="space-y-4">
+              <div>
+                <label class="block text-xs text-brown mb-1">電子郵件</label>
+                <input type="email" id="email" class="w-full rounded-xl border border-sand bg-white/90 px-3 py-2.5 text-sm text-brown shadow-sm focus:outline-none focus:ring-2 focus:ring-terracotta/40 focus:border-terracotta transition" data-required="true" />
+                <p class="mt-1 text-xs text-red-500 hidden" data-error-for="email">請輸入有效的電子郵件。</p>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs text-brown mb-1">收件人姓名</label>
+                  <input type="text" id="name" class="w-full rounded-xl border border-sand bg-white/90 px-3 py-2.5 text-sm text-brown shadow-sm focus:outline-none focus:ring-2 focus:ring-terracotta/40 focus:border-terracotta transition" data-required="true" />
+                  <p class="mt-1 text-xs text-red-500 hidden" data-error-for="name">請填寫收件人姓名。</p>
+                </div>
+                <div>
+                  <label class="block text-xs text-brown mb-1">聯絡電話</label>
+                  <input type="tel" id="phone" class="w-full rounded-xl border border-sand bg-white/90 px-3 py-2.5 text-sm text-brown shadow-sm focus:outline-none focus:ring-2 focus:ring-terracotta/40 focus:border-terracotta transition" data-required="true" />
+                  <p class="mt-1 text-xs text-red-500 hidden" data-error-for="phone">請填寫聯絡電話。</p>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs text-brown mb-1">縣市</label>
+                  <input type="text" id="city" class="w-full rounded-xl border border-sand bg-white/90 px-3 py-2.5 text-sm text-brown shadow-sm focus:outline-none focus:ring-2 focus:ring-terracotta/40 focus:border-terracotta transition" data-required="true" />
+                  <p class="mt-1 text-xs text-red-500 hidden" data-error-for="city">請填寫縣市。</p>
+                </div>
+                <div>
+                  <label class="block text-xs text-brown mb-1">地區</label>
+                  <input type="text" id="district" class="w-full rounded-xl border border-sand bg-white/90 px-3 py-2.5 text-sm text-brown shadow-sm focus:outline-none focus:ring-2 focus:ring-terracotta/40 focus:border-terracotta transition" data-required="true" />
+                  <p class="mt-1 text-xs text-red-500 hidden" data-error-for="district">請填寫地區。</p>
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs text-brown mb-1">詳細地址</label>
+                <input type="text" id="address" class="w-full rounded-xl border border-sand bg-white/90 px-3 py-2.5 text-sm text-brown shadow-sm focus:outline-none focus:ring-2 focus:ring-terracotta/40 focus:border-terracotta transition" data-required="true" />
+                <p class="mt-1 text-xs text-red-500 hidden" data-error-for="address">請填寫完整收件地址。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-cream-warm/80 rounded-2xl shadow-sm shadow-stone/40 border border-sand px-5 py-5 md:px-6 md:py-6">
+            <h2 class="text-lg font-semibold text-brown-deep mb-4 tracking-[0.18em]">
+              付款方式
+            </h2>
+            <div class="space-y-4">
+              <div class="space-y-2" data-required-group="payment-method">
+                <label class="flex items-center gap-2 text-sm text-brown">
+                  <input type="radio" name="payment" value="card" class="text-terracotta" checked />
+                  <span>信用卡 / 簽帳卡</span>
+                </label>
+                <label class="flex items-center gap-2 text-sm text-brown">
+                  <input type="radio" name="payment" value="wallet" class="text-terracotta" />
+                  <span>LINE Pay / 街口支付</span>
+                </label>
+                <p class="mt-1 text-xs text-red-500 hidden" data-error-for="payment">請選擇一種付款方式。</p>
+              </div>
+
+              <div id="card-fields" class="space-y-3">
+                <div>
+                  <label class="block text-xs text-brown mb-1">卡號</label>
+                  <input type="text" id="card-number" maxlength="19" placeholder="**** **** **** ****" class="w-full rounded-xl border border-sand bg-white/90 px-3 py-2.5 text-sm text-brown shadow-sm focus:outline-none focus:ring-2 focus:ring-terracotta/40 focus:border-terracotta transition" data-required-card="true" />
+                  <p class="mt-1 text-xs text-red-500 hidden" data-error-for="card-number">請輸入有效的卡號。</p>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs text-brown mb-1">到期日 (MM/YY)</label>
+                    <input type="text" id="card-expiry" maxlength="5" placeholder="MM/YY" class="w-full rounded-xl border border-sand bg-white/90 px-3 py-2.5 text-sm text-brown shadow-sm focus:outline-none focus:ring-2 focus:ring-terracotta/40 focus:border-terracotta transition" data-required-card="true" />
+                    <p class="mt-1 text-xs text-red-500 hidden" data-error-for="card-expiry">請輸入正確的到期日。</p>
+                  </div>
+                  <div>
+                    <label class="block text-xs text-brown mb-1">CVV</label>
+                    <input type="password" id="card-cvv" maxlength="4" class="w-full rounded-xl border border-sand bg-white/90 px-3 py-2.5 text-sm text-brown shadow-sm focus:outline-none focus:ring-2 focus:ring-terracotta/40 focus:border-terracotta transition" data-required-card="true" />
+                    <p class="mt-1 text-xs text-red-500 hidden" data-error-for="card-cvv">請輸入卡片背面末三碼。</p>
+                  </div>
+                </div>
+              </div>
+
+              <p class="text-[11px] text-brown mt-3">
+                本頁面僅為設計範例，不會真的扣款，請安心填寫假資料體驗流程。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右側：訂單摘要 -->
+        <aside class="bg-white/90 rounded-2xl shadow-lg shadow-stone/40 border border-sand px-5 py-5 md:px-6 md:py-6 flex flex-col gap-4">
+          <h2 class="text-lg font-semibold text-brown-deep tracking-[0.18em] mb-1">
+            訂單摘要
+          </h2>
+          <div id="summary-items" class="space-y-3 max-h-64 overflow-y-auto pr-1">
+            <!-- 動態填入商品 -->
+          </div>
+          <p id="summary-empty" class="text-sm text-brown hidden">
+            目前沒有商品，請先回到產品頁加入喜歡的香氛蠟燭。
+          </p>
+
+          <div class="border-t border-sand pt-3 mt-2 space-y-1 text-sm">
+            <div class="flex justify-between text-brown">
+              <span>小計</span>
+              <span id="summary-subtotal">NT$ 0</span>
+            </div>
+            <div class="flex justify-between text-brown">
+              <span>運費</span>
+              <span id="summary-shipping">NT$ 60</span>
+            </div>
+            <div class="flex justify-between text-brown-deep font-semibold mt-1 pt-1 border-t border-sand">
+              <span>總金額</span>
+              <span id="summary-total">NT$ 60</span>
+            </div>
+          </div>
+
+          <button id="submit-order" type="button" class="mt-4 w-full rounded-full bg-brown-deep text-white text-sm py-2.5 shadow-md shadow-brown/40 hover:bg-[#4f3c32] transition flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">
+            確認下單
+          </button>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- 成功動畫遮罩 -->
+  <div id="success-overlay" class="fixed inset-0 bg-black/40 flex items-center justify-center z-30 hidden">
+    <div class="success-dialog relative bg-cream-warm rounded-3xl shadow-2xl shadow-stone/60 px-8 py-7 max-w-md mx-4 text-center border border-sand">
+      <div class="mx-auto mb-4 w-12 h-12 rounded-full bg-sage text-white flex items-center justify-center text-2xl">
+        ✓
+      </div>
+      <h3 class="text-lg font-semibold text-brown-deep mb-2">
+        訂單已收到！
+      </h3>
+      <p class="text-sm text-brown mb-4">
+        我們正在為您準備溫暖的蠟燭，謝謝你的耐心等待與信任。
+      </p>
+      <button type="button" id="success-close" class="mt-1 inline-flex items-center justify-center rounded-full border border-sand px-4 py-1.5 text-xs text-brown hover:bg-cream-warm transition">
+        回到首頁
+      </button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var CART_KEY = 'candleCart';
+      var SHIPPING = 60;
+
+      function getCart() {
+        try {
+          var raw = localStorage.getItem(CART_KEY);
+          return raw ? JSON.parse(raw) : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveCart(cart) {
+        try {
+          localStorage.setItem(CART_KEY, JSON.stringify(cart));
+        } catch (e) {}
+      }
+
+      function formatCurrency(num) {
+        return 'NT$ ' + num.toString().replace(/\\B(?=(\\d{3})+(?!\\d))/g, ',');
+      }
+
+      var summaryItems = document.getElementById('summary-items');
+      var summaryEmpty = document.getElementById('summary-empty');
+      var subtotalEl = document.getElementById('summary-subtotal');
+      var shippingEl = document.getElementById('summary-shipping');
+      var totalEl = document.getElementById('summary-total');
+      var submitBtn = document.getElementById('submit-order');
+
+      var cart = getCart();
+
+      // 更新 header 購物車 badge
+      (function () {
+        var badge = document.getElementById('cart-count');
+        if (!badge) return;
+        var count = cart.reduce(function (sum, item) {
+          return sum + (item.qty || 0);
+        }, 0);
+        if (count > 0) {
+          badge.textContent = String(count);
+          badge.classList.remove('hidden');
+        } else {
+          badge.textContent = '0';
+          badge.classList.add('hidden');
+        }
+      })();
+
+      if (!cart.length) {
+        summaryEmpty.classList.remove('hidden');
+        shippingEl.textContent = formatCurrency(0);
+        totalEl.textContent = formatCurrency(0);
+        submitBtn.disabled = true;
+      } else {
+        cart.forEach(function (item) {
+          var imageUrl = '';
+          if (item.image) {
+            var m = item.image.match(/url\\([\"']?(.*?)[\"']?\\)/);
+            if (m && m[1]) imageUrl = m[1];
+          }
+
+          var row = document.createElement('div');
+          row.className = 'flex items-center gap-3';
+          row.innerHTML =
+            '<div class="w-14 h-14 rounded-xl overflow-hidden bg-sand/60 flex-shrink-0">' +
+              (imageUrl ? '<img src="' + imageUrl + '" alt="' + item.name + '" class="w-full h-full object-cover" />' : '') +
+            '</div>' +
+            '<div class="flex-1 min-w-0">' +
+              '<p class="text-sm text-brown-deep truncate">' + item.name + '</p>' +
+              '<p class="text-[11px] text-brown">x ' + (item.qty || 1) + '</p>' +
+            '</div>' +
+            '<div class="text-sm text-brown font-medium whitespace-nowrap">' +
+              formatCurrency(item.price * (item.qty || 1)) +
+            '</div>';
+          summaryItems.appendChild(row);
+        });
+
+        var subtotal = cart.reduce(function (sum, item) {
+          return sum + item.price * (item.qty || 1);
+        }, 0);
+        subtotalEl.textContent = formatCurrency(subtotal);
+        shippingEl.textContent = formatCurrency(SHIPPING);
+        totalEl.textContent = formatCurrency(subtotal + SHIPPING);
+      }
+
+      // 切換付款方式
+      var paymentRadios = document.querySelectorAll('input[name="payment"]');
+      var cardFields = document.getElementById('card-fields');
+      paymentRadios.forEach(function (r) {
+        r.addEventListener('change', function () {
+          if (this.value === 'card') {
+            cardFields.classList.remove('opacity-50', 'pointer-events-none');
+          } else {
+            cardFields.classList.add('opacity-50', 'pointer-events-none');
+          }
+        });
+      });
+
+      function showError(input, show, key) {
+        if (!input) return;
+        var id = key || input.id;
+        var error = document.querySelector('[data-error-for=\"' + id + '\"]');
+        if (show) {
+          input.classList.add('border-red-400', 'ring-red-200');
+          if (error) error.classList.remove('hidden');
+        } else {
+          input.classList.remove('border-red-400', 'ring-red-200');
+          if (error) error.classList.add('hidden');
+        }
+      }
+
+      function validate() {
+        var valid = true;
+
+        // 基本欄位
+        document.querySelectorAll('[data-required=\"true\"]').forEach(function (input) {
+          var value = input.value.trim();
+          if (!value) {
+            showError(input, true);
+            valid = false;
+          } else {
+            showError(input, false);
+          }
+        });
+
+        // 電子郵件簡單檢查
+        var email = document.getElementById('email');
+        if (email) {
+          var v = email.value.trim();
+          if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(v)) {
+            showError(email, true);
+            valid = false;
+          }
+        }
+
+        // 付款方式
+        var selectedPayment = document.querySelector('input[name=\"payment\"]:checked');
+        if (!selectedPayment) {
+          var err = document.querySelector('[data-error-for=\"payment\"]');
+          if (err) err.classList.remove('hidden');
+          valid = false;
+        } else {
+          var err = document.querySelector('[data-error-for=\"payment\"]');
+          if (err) err.classList.add('hidden');
+        }
+
+        // 若為信用卡，檢查卡片欄位
+        if (selectedPayment && selectedPayment.value === 'card') {
+          var cardNumber = document.getElementById('card-number');
+          var cardExpiry = document.getElementById('card-expiry');
+          var cardCvv = document.getElementById('card-cvv');
+
+          var num = (cardNumber.value || '').replace(/\\s+/g, '');
+          if (num.length < 12) {
+            showError(cardNumber, true);
+            valid = false;
+          } else {
+            showError(cardNumber, false);
+          }
+
+          var expiry = (cardExpiry.value || '').trim();
+          if (!/^\\d{2}\\/\\d{2}$/.test(expiry)) {
+            showError(cardExpiry, true);
+            valid = false;
+          } else {
+            showError(cardExpiry, false);
+          }
+
+          var cvv = (cardCvv.value || '').trim();
+          if (cvv.length < 3) {
+            showError(cardCvv, true);
+            valid = false;
+          } else {
+            showError(cardCvv, false);
+          }
+        }
+
+        // 若為錢包付款，清除卡片錯誤
+        if (selectedPayment && selectedPayment.value === 'wallet') {
+          ['card-number', 'card-expiry', 'card-cvv'].forEach(function (id) {
+            var el = document.getElementById(id);
+            showError(el, false);
+          });
+        }
+
+        return valid;
+      }
+
+      // 卡號自動分段與簡單格式化
+      var cardNumberInput = document.getElementById('card-number');
+      if (cardNumberInput) {
+        cardNumberInput.addEventListener('input', function (e) {
+          var value = e.target.value.replace(/\\D/g, '');
+          var groups = [];
+          for (var i = 0; i < value.length; i += 4) {
+            groups.push(value.slice(i, i + 4));
+          }
+          e.target.value = groups.join(' ').slice(0, 19);
+        });
+      }
+
+      var cardExpiryInput = document.getElementById('card-expiry');
+      if (cardExpiryInput) {
+        cardExpiryInput.addEventListener('input', function (e) {
+          var v = e.target.value.replace(/[^\\d]/g, '').slice(0, 4);
+          if (v.length >= 3) {
+            e.target.value = v.slice(0, 2) + '/' + v.slice(2);
+          } else {
+            e.target.value = v;
+          }
+        });
+      }
+
+      if (submitBtn) {
+        submitBtn.addEventListener('click', function () {
+          if (!validate()) return;
+
+          submitBtn.disabled = true;
+          submitBtn.textContent = '處理中...';
+
+          setTimeout(function () {
+            // 清空購物車，顯示成功動畫
+            saveCart([]);
+            var overlay = document.getElementById('success-overlay');
+            overlay.classList.remove('hidden');
+          }, 1500);
+        });
+      }
+
+      var closeBtn = document.getElementById('success-close');
+      if (closeBtn) {
+        closeBtn.addEventListener('click', function () {
+          window.location.href = 'index.html#hero';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
+
